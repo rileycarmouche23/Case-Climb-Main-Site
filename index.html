@@ -211,7 +211,12 @@ body.nav-ink .w-light{opacity:0}
 .foot{position:absolute;right:var(--gut);bottom:24px;display:flex;justify-content:flex-end;gap:10px 28px;color:var(--fg-soft);flex-wrap:wrap}
 
 /* ---------- fixed instruments ---------- */
-.telemetry{position:fixed;z-index:9;left:var(--gut);bottom:24px;display:flex;gap:22px;color:#fff;transition:color .5s ease}
+.hud{position:fixed;z-index:9;left:var(--gut);bottom:24px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;color:#fff;transition:color .5s ease}
+.telemetry{display:flex;gap:22px;margin:0}
+.legal{display:flex;gap:18px}
+.legal a{padding:10px 0;margin:-10px 0;text-decoration:none;opacity:.7;transition:opacity .2s}
+.legal a:hover,.legal a:focus-visible{opacity:1;text-decoration:underline}
+.is-3d .foot .lf{display:none}
 .telemetry div{display:flex;gap:8px}
 .telemetry dt{opacity:.55}
 .telemetry dd{font-variant-numeric:tabular-nums;min-width:4.2em}
@@ -221,13 +226,13 @@ body.nav-ink .w-light{opacity:0}
 .rail a i{display:block;width:14px;height:1px;background:currentColor;opacity:.5;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s,opacity .3s}
 .rail a:hover span,.rail a:focus-visible span,.rail a.on span{opacity:1;transform:none}
 .rail a.on i{width:30px;background:var(--red);opacity:1;height:2px}
-body.hud-ink .telemetry,body.rail-ink .rail{color:var(--ink)}
+body.hud-ink .hud,body.rail-ink .rail{color:var(--ink)}
 .grain{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(4,6,10,.46) 100%)}
 .grain::after{content:"";position:absolute;inset:-60px;background-size:160px 160px;display:none}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-30px,-8px)}80%{transform:translate(12px,24px)}100%{transform:translate(0,0)}}
 html:not(.is-3d) .grain{display:none}
 main{z-index:3}
-html:not(.is-3d) .telemetry,html:not(.is-3d) .rail,html:not(.is-3d) #scene,html:not(.is-3d) .cue{display:none}
+html:not(.is-3d) .hud,html:not(.is-3d) .rail,html:not(.is-3d) #scene,html:not(.is-3d) .cue{display:none}
 
 /* ---------- still version: reduced motion, or no canvas ---------- */
 html:not(.is-3d) .stage{min-height:100vh;display:flex;background:#141a22 center/cover no-repeat}
@@ -253,7 +258,10 @@ html:not(.is-3d) .side-r .ui{align-self:flex-start}
   .hero-copy::before{inset:calc(-1 * var(--nav-h) - 24px) calc(-1 * var(--gut)) -58px;background:linear-gradient(to bottom,rgba(6,9,15,.5),transparent 34%,transparent 54%,rgba(6,9,15,.7) 86%)}
   .hero-side{gap:16px}
   .cue,.rail{display:none}
-  .telemetry{bottom:16px;gap:16px}
+  .hud{bottom:16px;gap:2px 16px}
+  @media (max-width:360px){.telemetry div:nth-child(2){display:none}}
+  .telemetry{gap:16px}
+  .legal{gap:14px}
   .plate{padding-bottom:58px}
   .copy,.stage--system .copy,.stage--camp .copy{width:100%}
   :root{--halo:rgba(243,245,247,.74)}
@@ -310,10 +318,13 @@ html:not(.is-3d) .side-r .ui{align-self:flex-start}
 
 <nav class="rail" id="rail" aria-label="Stages of the climb"></nav>
 
+<div class="hud">
 <dl class="telemetry mono" id="telemetry" aria-hidden="true">
   <div><dt>Alt</dt><dd id="hud-alt">5,300 m</dd></div>
   <div><dt>Ascent</dt><dd id="hud-pct">0%</dd></div>
 </dl>
+<nav class="legal mono" aria-label="Legal"><a href="privacy/">Privacy</a><a href="terms/">Terms</a></nav>
+</div>
 
 <div class="grain" aria-hidden="true"></div>
 
@@ -448,7 +459,7 @@ html:not(.is-3d) .side-r .ui{align-self:flex-start}
           <div class="actions"><a class="cta" href="book/" data-demo data-final>Book a demo</a><span class="note mono">Plans from $297 a month</span></div>
         </div>
       </div>
-      <footer class="foot mono"><span>&copy; 2026 Case Climb</span><span>Case Climb is a brand of Sir Riley LLC.</span><span><a href="privacy/">Privacy</a></span><span><a href="terms/">Terms</a></span></footer>
+      <footer class="foot mono"><span>&copy; 2026 Case Climb</span><span>Case Climb is a brand of Sir Riley LLC.</span><span class="lf"><a href="privacy/">Privacy</a></span><span class="lf"><a href="terms/">Terms</a></span></footer>
     </div>
   </section>
 
